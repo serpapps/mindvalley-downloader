@@ -1,0 +1,1 @@
+import{findMindvalleyNativeVideo as i,findAllMindvalleyNativeVideos as l,isMindvalleyDomain as a}from"./mindvalley-detector.js";import{initMindvalleyOverlay as e,attachMindvalleyDownloadButtons as n}from"./mindvalley/mindvalley-overlay.js";e();export{i as findMindvalleyNativeVideo,n as attachMindvalleyDownloadButtons,l as findAllMindvalleyNativeVideos,a as isMindvalleyDomain};

@@ -1,0 +1,1 @@
+export function markRecentlyCompleted(e,o){pruneCompletedHistory(e),e.completedHistory.set(o,Date.now())}export function wasRecentlyCompleted(e,o){return pruneCompletedHistory(e),e.completedHistory.has(o)}export function pruneCompletedHistory(e){const o=Date.now(),t=60*1e3;for(const[n,r]of e.completedHistory.entries())o-r>t&&e.completedHistory.delete(n)}

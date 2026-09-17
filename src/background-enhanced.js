@@ -1,0 +1,1 @@
+import"./site-config.js";import"./auth.js";try{globalThis.__serpAuthListenerInstalled||(globalThis.__serpAuthListenerInstalled=!0,globalThis.Auth?.registerAuthMessageListener?.())}catch{}import{startBackgroundApp as t}from"./background/app.js";t();

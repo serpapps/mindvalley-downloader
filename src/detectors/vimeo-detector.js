@@ -1,0 +1,1 @@
+import{findVimeoEmbed as o,extractVimeoPageInfo as e,isVimeoDomain as i,extractVimeoEmbedInfo as m}from"./vimeo/vimeo-detect.js";import{initVimeoOverlay as t,attachVimeoDownloadButtons as a}from"./vimeo/vimeo-overlay.js";t();export{o as findVimeoEmbed,e as extractVimeoPageInfo,i as isVimeoDomain,m as extractVimeoEmbedInfo,a as attachVimeoDownloadButtons};

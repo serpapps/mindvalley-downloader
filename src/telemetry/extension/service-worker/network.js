@@ -1,0 +1,1 @@
+import{installFetchRelay as r}from"../../shared/fetch-relay.js";export function installServiceWorkerNetworkRelay(e={}){r({source:e.source||"service-worker",send:e.send,logSuccess:e.logSuccess,globalThisOverride:globalThis})}

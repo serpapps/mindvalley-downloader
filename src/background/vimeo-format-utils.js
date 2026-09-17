@@ -1,0 +1,1 @@
+function n(t){if(!t||!t.cdns)return null;const l=t.cdns,s=t.default_cdn;return l?.[s]?.url||l?.[s]?.avc_url||Object.values(l)[0]?.url||Object.values(l)[0]?.avc_url||null}export function extractVimeoStreamUrls(t){const l=t?.request?.files||{},s=n(l.hls),r=s&&/(playlist|master)\.json/i.test(s);return{hlsUrl:r?null:s,playlistJsonUrl:r?s:null,dashUrl:n(l.dash)}}

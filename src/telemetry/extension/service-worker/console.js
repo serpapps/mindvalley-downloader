@@ -1,0 +1,1 @@
+import{installConsoleRelay as r}from"../../shared/console-relay.js";export function installServiceWorkerConsoleRelay(e={}){r({source:e.source||"service-worker",send:e.send,globalThisOverride:globalThis})}

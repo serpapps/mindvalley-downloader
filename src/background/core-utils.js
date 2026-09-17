@@ -1,0 +1,1 @@
+export const uuidv4=()=>"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,x=>{const e=Math.random()*16|0;return(x==="x"?e:e&3|8).toString(16)});export function sanitizeFileName(x){return x?x.replace(/[^a-z0-9\s\-_]/gi,"").replace(/\s+/g,"_").toLowerCase():"Untitled_Video"}

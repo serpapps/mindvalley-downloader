@@ -1,0 +1,31 @@
+const f=t=>{if(t===0)return"0 B";const e=1024,l=["B","KB","MB","GB"],n=Math.floor(Math.log(t)/Math.log(e));return parseFloat((t/Math.pow(e,n)).toFixed(2))+" "+l[n]};export function populateDownloadItem(t,e){const l=Math.round(e.progress||0),n=l>=100||e.isCompleted,i=e.isCancelled||e.status?.toLowerCase().includes("cancelled")||e.status?.toLowerCase().includes("canceled"),o=e.status?.toLowerCase().includes("failed")||e.status?.toLowerCase().includes("error")||e.status?.toLowerCase().includes("interrupted"),c=n||i||o,p=e.filename||"Unknown",r=e.downloaded||0,a=e.total||0,u=e.status||"Downloading...",d=f(r),m=a>0?f(a):"Unknown",x=r===0&&a===0;t.innerHTML=`
+    <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+      <div style="flex: 1; min-width: 0;">
+        <div style="font-weight: 500; color: ${c?o?"#f44336":n?"#4caf50":"#ff9800":"#fff"}; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+          ${o?"❌":n?"✅":i?"🚫":"🎬"} ${p}
+        </div>
+      </div>
+${c?`<button data-download-id="${t.id.replace("download-item-","")}" class="remove-download-btn"
+                 style="background: none; border: none; color: #ccc; font-size: 14px; cursor: pointer; padding: 2px 4px; border-radius: 2px; margin-left: 8px; flex-shrink: 0; transition: all 0.2s ease;"
+                 onmouseover="this.style.background='#333'; this.style.color='#fff'"
+                 onmouseout="this.style.background='none'; this.style.color='#ccc'"
+                 title="Remove from list">×</button>`:`<button data-download-id="${t.id.replace("download-item-","")}" class="cancel-download-btn"
+                 style="background: #d32f2f; border: none; color: #fff; font-size: 10px; cursor: pointer; padding: 2px 6px; border-radius: 3px; margin-left: 8px; flex-shrink: 0; transition: all 0.2s ease; font-weight: 500;"
+                 onmouseover="this.style.background='#b71c1c'"
+                 onmouseout="this.style.background='#d32f2f'"
+                 title="Cancel active download">STOP</button>`}
+    </div>
+
+    <div style="margin-bottom: 6px;">
+      <div style="background: #333; border-radius: 10px; height: 4px; overflow: hidden;">
+        <div style="background: ${o?"#f44336":i?"#ff9800":n?"#4caf50":"#007acc"}; height: 100%; width: ${l}%; transition: all 0.3s ease;"></div>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #ccc;">
+      <span>${l}%</span>
+      <span style="text-align: right; flex: 1; margin-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+        ${x?u:`${d}${a>0?` / ${m}`:""}`}
+      </span>
+    </div>
+  `}export function buildDownloadItemSkeleton(t,e){const l=document.createElement("div");l.style.cssText="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;";const n=document.createElement("div");n.style.cssText="flex: 1; min-width: 0;";const i=document.createElement("div");i.dataset.role="title",i.style.cssText="font-weight: 500; color: #fff; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;",n.appendChild(i);const o=document.createElement("button");o.dataset.role="action",o.setAttribute("data-download-id",e),o.className="cancel-download-btn",o.textContent="STOP",o.style.cssText="background: #d32f2f; border: none; color: #fff; font-size: 10px; cursor: pointer; padding: 2px 6px; border-radius: 3px; margin-left: 8px; flex-shrink: 0; transition: all 0.2s ease; font-weight: 500;",o.onmouseover=function(){this.style.background="#b71c1c"},o.onmouseout=function(){this.style.background="#d32f2f"},l.appendChild(n),l.appendChild(o);const c=document.createElement("div");c.style.cssText="margin-bottom: 6px;";const p=document.createElement("div");p.style.cssText="background: #333; border-radius: 10px; height: 4px; overflow: hidden;";const r=document.createElement("div");r.dataset.role="progress-fill",r.style.cssText="background: #007acc; height: 100%; width: 0%; transition: all 0.3s ease;",p.appendChild(r),c.appendChild(p);const a=document.createElement("div");a.style.cssText="display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: #ccc;";const u=document.createElement("span");u.dataset.role="percent",u.textContent="0%";const d=document.createElement("span");d.dataset.role="details",d.style.cssText="text-align: right; flex: 1; margin-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;",d.textContent="Starting...",a.appendChild(u),a.appendChild(d),t.appendChild(l),t.appendChild(c),t.appendChild(a)}export function updateDownloadItemInPlace(t,e){const l=Math.round(e.progress||0),n=l>=100||e.isCompleted,i=e.isCancelled||e.status?.toLowerCase?.().includes("cancelled")||e.status?.toLowerCase?.().includes("canceled"),o=e.status?.toLowerCase?.().includes("failed")||e.status?.toLowerCase?.().includes("error")||e.status?.toLowerCase?.().includes("interrupted"),c=n||i||o,p=e.filename||"Unknown",r=e.downloaded||0,a=e.total||0,u=e.status||"Downloading...",d=f(r),m=a>0?f(a):"Unknown",x=r===0&&a===0,h=t.querySelector('[data-role="title"]'),s=t.querySelector('[data-role="action"]'),g=t.querySelector('[data-role="progress-fill"]'),w=t.querySelector('[data-role="percent"]'),y=t.querySelector('[data-role="details"]');if(h){h.style.color=c?o?"#f44336":n?"#4caf50":"#ff9800":"#fff";const b=o?"❌":n?"✅":i?"🚫":"🎬";h.textContent=`${b} ${p}`}s&&(s.setAttribute("data-download-id",t.id.replace("download-item-","")),c?(s.className="remove-download-btn",s.textContent="×",s.title="Remove from list",s.style.background="none",s.style.color="#ccc",s.style.fontSize="14px",s.onmouseover=function(){this.style.background="#333",this.style.color="#fff"},s.onmouseout=function(){this.style.background="none",this.style.color="#ccc"}):(s.className="cancel-download-btn",s.textContent="STOP",s.title="Cancel active download",s.style.background="#d32f2f",s.style.color="#fff",s.style.fontSize="10px",s.onmouseover=function(){this.style.background="#b71c1c"},s.onmouseout=function(){this.style.background="#d32f2f"})),g&&(g.style.width=`${l}%`,g.style.background=o?"#f44336":i?"#ff9800":n?"#4caf50":"#007acc"),w&&(w.textContent=`${l}%`),y&&(y.textContent=x?u:`${d}${a>0?` / ${m}`:""}`)}
