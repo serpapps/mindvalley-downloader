@@ -1,0 +1,1 @@
+const c=e=>{try{typeof chrome<"u"&&chrome?.runtime?.sendMessage&&chrome.runtime.sendMessage({type:"TELEMETRY_LOG",...e})}catch{}};export function makeSender(e="unknown",n){const t=typeof n=="function"?n:c;return(o,r={})=>t({evt:o,source:e,data:r})}

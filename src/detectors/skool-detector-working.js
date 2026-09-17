@@ -1,0 +1,1 @@
+import{findSkoolNativeVideo as o}from"./skool/skool-native.js";import{initSkoolOverlay as t,attachSkoolDownloadButtons as i}from"./skool/skool-overlay.js";t();export{o as findSkoolNativeVideo,i as attachSkoolDownloadButtons};export{extractSkoolPagePropsData,parseSkoolPropsForVideo,findAllSkoolNativeVideos,isSkoolDomain}from"./skool-detector.js";

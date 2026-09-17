@@ -1,0 +1,1 @@
+export function on(r,e,t){r.listeners.has(e)||r.listeners.set(e,new Set),r.listeners.get(e).add(t)}export function off(r,e,t){const n=r.listeners.get(e);n&&n.delete(t)}export function emit(r,e,...t){const n=r.listeners.get(e);n&&n.forEach(s=>{try{s(...t)}catch(o){console.error(`Error in event listener for ${e}:`,o)}})}
